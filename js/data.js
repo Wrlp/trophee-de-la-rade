@@ -529,7 +529,7 @@ const TropheeData = (() => {
 
     const formatRank = rank => {
         if (rank === null) {
-            return "Non classé";
+            return "En attente";
         }
         return rank === 1 ? "1er" : `${rank}e`;
     };
