@@ -460,3 +460,97 @@ a {
         gap: 15px;
     }
 }
+
+
+/* =========================================
+   BANDEAU PARTENAIRES
+========================================= */
+
+.partners-banner {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    min-height: 85px;
+    padding: 12px 30px;
+    box-sizing: border-box;
+    background: #0D3A69;
+    overflow: hidden;
+}
+
+.partners-title {
+    flex-shrink: 0;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.partners-track-container {
+    flex: 1;
+    overflow: hidden;
+}
+
+.partners-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    gap: 70px;
+    animation: partners-scroll 22s linear infinite;
+}
+
+.partners-track a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    height: 55px;
+    flex-shrink: 0;
+}
+
+.partners-track img {
+    max-width: 120px;
+    max-height: 48px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    transition: transform 0.2s ease;
+}
+
+.partners-track a:hover img {
+    transform: scale(1.1);
+}
+
+.partners-track-container:hover .partners-track {
+    animation-play-state: paused;
+}
+
+@keyframes partners-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 600px) {
+    .partners-banner {
+        gap: 15px;
+        padding: 12px 15px;
+    }
+
+    .partners-title {
+        font-size: 10px;
+    }
+
+    .partners-track {
+        gap: 35px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .partners-track {
+        animation: none;
+    }
+}
