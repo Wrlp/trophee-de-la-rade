@@ -1,0 +1,292 @@
+
+/* =========================
+   VARIABLES ET COULEURS
+========================= */
+
+:root {
+    --navy: #0D3A69;
+    --ocean: #4E8EB2;
+    --light-blue: #B3DAF0;
+    --pale-blue: #E3F3FD;
+    --white: #FAFCFE;
+    --green: #4CAF7D;
+    --yellow: #FFB942;
+}
+
+/* =========================
+   BASE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    background: var(--pale-blue);
+    color: var(--navy);
+}
+
+h1, h2, h3, .logo {
+    font-family: "Montserrat", sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================
+   BOUTONS
+========================= */
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--ocean);
+}
+
+.btn-outline {
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    background: white;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.header {
+    min-height: 80px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+    gap: 25px;
+    box-shadow: 0 2px 10px rgba(13, 58, 105, 0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.logo-icon {
+    font-size: 35px;
+}
+
+.navigation {
+    display: flex;
+    gap: 35px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.navigation a:hover,
+.navigation .active {
+    color: var(--ocean);
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* =========================
+   BANDEAU PRINCIPAL
+========================= */
+
+.hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    padding: 50px 6%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(227, 243, 253, 0.98) 0%,
+            rgba(227, 243, 253, 0.85) 45%,
+            rgba(227, 243, 253, 0.05) 100%
+        ),
+        url("../images/rade-brest.jpg") center 55% / cover no-repeat;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   PRESENTATION
+========================= */
+
+.presentation {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 30px;
+    padding: 45px 5%;
+    align-items: center;
+}
+
+.presentation-text,
+.statistics {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(13, 58, 105, 0.08);
+}
+
+.presentation h2,
+.statistics h2 {
+    font-family: "Montserrat", sans-serif;
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.presentation-text p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   CHIFFRES DU MOIS
+========================= */
+
+.statistics {
+    text-align: center;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 5px;
+}
+
+.stat-icon {
+    font-size: 30px;
+}
+
+.stat strong {
+    font-family: "Montserrat", sans-serif;
+    font-size: 20px;
+}
+
+.stat span:last-child {
+    font-size: 13px;
+    color: var(--ocean);
+}
+
+.statistics-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* =========================
+   PIED DE PAGE
+========================= */
+
+.footer {
+    padding: 25px;
+    text-align: center;
+    background: var(--navy);
+    color: white;
+    font-size: 13px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 850px) {
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .presentation {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .header-buttons {
+        width: 100%;
+    }
+
+    .header-buttons .btn {
+        flex: 1;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 35px 6%;
+        background-position: center;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .navigation {
+        gap: 20px;
+    }
+}
