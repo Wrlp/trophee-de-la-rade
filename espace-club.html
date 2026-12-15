@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Espace club | Le Trophée de la Rade</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/club.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body class="club-page">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Le Trophée de la Rade</a>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="classement.html">Classement</a>
+            <a href="connexion.html">Déconnexion</a>
+        </nav>
+    </header>
+
+    <main class="club-container">
+
+        <section class="club-welcome">
+            <p class="eyebrow">ESPACE CLUB</p>
+            <h1>Bienvenue, Club Nautique de Brest !</h1>
+            <p>Ensemble, faisons avancer la protection de notre rade.</p>
+        </section>
+
+        <!-- STATISTIQUES -->
+        <section class="club-stats">
+
+            <article class="stat-card">
+                <span class="stat-icon">♻️</span>
+                <p>Déchets collectés ce mois</p>
+                <strong>125 kg</strong>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">🏆</span>
+                <p>Classement mensuel</p>
+                <strong>3e</strong>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">⛵</span>
+                <p>Sorties réalisées</p>
+                <strong>8</strong>
+            </article>
+
+        </section>
+
+        <!-- ACTIONS RAPIDES -->
+        <section class="club-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PARTICIPER</p>
+                    <h2>Gérer mes sorties</h2>
+                </div>
+            </div>
+
+            <div class="club-actions">
+                <a href="#planifier" class="action-card">
+                    <span>📅</span>
+                    <h3>Planifier une sortie</h3>
+                    <p>Préparer votre prochaine collecte en mer.</p>
+                </a>
+
+                <a href="#sorties" class="action-card">
+                    <span>📋</span>
+                    <h3>Mes sorties</h3>
+                    <p>Consulter les sorties de votre club.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- PLANIFICATION -->
+        <section class="club-section" id="planifier">
+            <p class="eyebrow">NOUVELLE ACTIVITÉ</p>
+            <h2>Planifier une sortie en mer</h2>
+
+            <form id="outing-form" class="outing-form">
+
+                <div class="form-group">
+                    <label for="outing-date">Date de la sortie</label>
+                    <input type="date" id="outing-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="outing-zone">Zone de navigation</label>
+                    <select id="outing-zone" required>
+                        <option value="">Choisir une zone</option>
+                        <option value="Brest">Brest</option>
+                        <option value="Plougastel-Daoulas">Plougastel-Daoulas</option>
+                        <option value="Roscanvel">Roscanvel</option>
+                        <option value="Camaret-sur-Mer">Camaret-sur-Mer</option>
+                        <option value="Le Relecq-Kerhuon">Le Relecq-Kerhuon</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="outing-members">Nombre de participants</label>
+                    <input type="number" id="outing-members" min="1" placeholder="Ex : 8" required>
+                </div>
+
+                <label class="charter-label">
+                    <input type="checkbox" id="safety-charter" required>
+                    <span>Je confirme avoir pris connaissance de la charte de sécurité.</span>
+                </label>
+
+                <button type="submit" class="club-button">
+                    Planifier la sortie
+                </button>
+
+                <p id="outing-message" class="outing-message"></p>
+
+            </form>
+        </section>
+
+        <!-- LISTE DES SORTIES -->
+        <section class="club-section" id="sorties">
+            <p class="eyebrow">SUIVI DE L'ACTIVITÉ</p>
+            <h2>Mes dernières sorties</h2>
+
+            <div class="outing-list" id="outing-list">
+
+                <article class="outing-item">
+                    <div>
+                        <h3>Collecte autour de Brest</h3>
+                        <p>10 décembre 2026 · 8 participants</p>
+                    </div>
+                    <span class="status declared">Déclarée</span>
+                </article>
+
+                <article class="outing-item">
+                    <div>
+                        <h3>Sortie à Plougastel</h3>
+                        <p>12 décembre 2026 · 6 participants</p>
+                    </div>
+                    <span class="status planned">Planifiée</span>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Le Trophée de la Rade - Ensemble pour une mer plus propre.</p>
+    </footer>
+
+    <script src="js/club.js"></script>
+
+</body>
+</html>
