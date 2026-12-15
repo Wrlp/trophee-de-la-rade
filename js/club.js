@@ -13,7 +13,7 @@
     const outingDate = document.getElementById("outing-date");
 
     const declarationForm = document.getElementById("declaration-form");
-    const declarationList = document.getElementById("declaration-list");
+    // const declarationList = document.getElementById("declaration-list");
     const declarationMessage = document.getElementById("declaration-message");
     const declarationSelect = document.getElementById("declaration-outing");
 
@@ -73,29 +73,40 @@
     }
 
     function renderOutings(outings) {
-        showItems(outingList, outings.map(outing => createItem(
-            `Sortie à ${outing.zone}`,
-            [`${TropheeData.formatDate(outing.date)} · ` +
-                TropheeData.formatCount(outing.members, "participant")],
-            outing
-        )), "Aucune sortie pour le moment.");
-    }
+        showItems(outingList, outings.map(outing => {
+            const date = TropheeData.formatDate(outing.date);
+            let lines;
 
-    function renderDeclarations(outings) {
-        const declared = outings.filter(outing => outing.status === "declared");
-
-        showItems(declarationList, declared.map(outing => {
-            const { weight, type, photoName } = outing.declaration;
-            const lines = [
-                `${TropheeData.formatDate(outing.date)} · ` +
-                    `${TropheeData.formatWeight(weight)} · ${type}`
-            ];
-            if (photoName) {
-                lines.push(`Photo jointe : ${photoName}`);
+            if (outing.declaration) {
+                const { weight, type, photoName } = outing.declaration;
+                lines = [`${date} · ${TropheeData.formatWeight(weight)} · ${type}`];
+                if (photoName) {
+                    lines.push(`Photo jointe : ${photoName}`);
+                }
+            } else {
+                lines = [`${date} · ` +
+                    TropheeData.formatCount(outing.members, "participant")];
             }
+
             return createItem(`Sortie à ${outing.zone}`, lines, outing);
-        }), "Aucune déclaration pour le moment.");
+        }), "Aucune sortie pour le moment.");
     }
+
+    // function renderDeclarations(outings) {
+    //     const declared = outings.filter(outing => outing.status === "declared");
+
+    //     showItems(declarationList, declared.map(outing => {
+    //         const { weight, type, photoName } = outing.declaration;
+    //         const lines = [
+    //             `${TropheeData.formatDate(outing.date)} · ` +
+    //                 `${TropheeData.formatWeight(weight)} · ${type}`
+    //         ];
+    //         if (photoName) {
+    //             lines.push(`Photo jointe : ${photoName}`);
+    //         }
+    //         return createItem(`Sortie à ${outing.zone}`, lines, outing);
+    //     }), "Aucune déclaration pour le moment.");
+    // }
 
     // Seules les sorties non déclarées sont proposées. Celles à venir sont
     // visibles mais ne peuvent pas encore être choisies.
@@ -142,7 +153,7 @@
         renderStats(club);
         renderProfile(club);
         renderOutings(outings);
-        renderDeclarations(outings);
+        // renderDeclarations(outings);
         renderOutingOptions(outings);
     }
 

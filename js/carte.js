@@ -1,62 +1,73 @@
 
-/* INITIALISATION DE LA CARTE */
+/* CARTE DES COLLECTES DE TOUS LES CLUBS */
 
-const map = L.map('map').setView([48.35, -4.45], 10);
+// Initialisation de la carte
+const map = L.map("map").setView([48.35, -4.48], 10);
 
 // Fond de carte OpenStreetMap
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors'
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors"
 }).addTo(map);
 
+// Groupe contenant les marqueurs
+const markersLayer = L.layerGroup().addTo(map);
 
-/* SORTIES DE DÉMONSTRATION */
+// Affichage des collectes déclarées
+function renderMap() {
+    markersLayer.clearLayers();
 
-// Coordonnées approximatives autour de la rade de Brest
-const sorties = [
-    {
-        club: "Club Nautique de Brest",
-        date: "05/12/2026",
-        poids: 45,
-        latitude: 48.36,
-        longitude: -4.48
-    },
-    {
-        club: "Voile de Plougastel",
-        date: "08/12/2026",
-        poids: 30,
-        latitude: 48.34,
-        longitude: -4.37
-    },
-    {
-        club: "Club de Camaret",
-        date: "12/12/2026",
-        poids: 25,
-        latitude: 48.28,
-        longitude: -4.59
-    },
-    {
-        club: "Club Nautique de Brest",
-        date: "14/12/2026",
-        poids: 80,
-        latitude: 48.39,
-        longitude: -4.42
-    }
-];
+    const groups = TropheeData.getDeclaredOutingsByZone();
 
+    groups.forEach(group => {
+        const marker = L.marker(group.position).addTo(markersLayer);
 
-/* AJOUT DES MARQUEURS */
+        // Construction du popup sans injecter de HTML provenant des données
+        const popup = document.createElement("div");
 
-sorties.forEach(sortie => {
+        const heading = document.createElement("strong");
+        heading.textContent = group.zone;
+        popup.appendChild(heading);
 
-    const marker = L.marker([
-        sortie.latitude,
-        sortie.longitude
-    ]).addTo(map);
+        group.outings.forEach(outing => {
+            const separator = document.createElement("hr");
+            popup.appendChild(separator);
 
-    marker.bindPopup(`
-        <strong>${sortie.club}</strong><br>
-        Date : ${sortie.date}<br>
-        Déchets collectés : <strong>${sortie.poids} kg</strong>
-    `);
+            const club = document.createElement("p");
+            club.textContent = outing.clubName;
+            popup.appendChild(club);
 
+            const date = document.createElement("p");
+            date.textContent = `Date : ${TropheeData.formatDate(outing.date)}`;
+            popup.appendChild(date);
+
+            const weight = document.createElement("p");
+            weight.textContent =
+                `Déchets collectés : ${TropheeData.formatWeight(outing.declaration.weight)}`;
+            popup.appendChild(weight);
+        });
+
+        marker.bindPopup(popup, { maxWidth: 280, maxHeight: 260 });
+    });
+}
+
+// Premier affichage
+renderMap();
+
+// Actualisation lorsque les données changent
+TropheeData.onChange(renderMap);
+
+const DEFAULT_CENTER = [48.35, -4.48];
+const DEFAULT_ZOOM = 10;
+let popupOpen = false;
+
+map.on("popupopen", () => { popupOpen = true; });
+
+map.on("popupclose", () => {
+    popupOpen = false;
+    // petit délai : si on ouvre un autre marqueur direct, on ne recentre pas
+    setTimeout(() => {
+        if (!popupOpen) {
+            map.flyTo(DEFAULT_CENTER, DEFAULT_ZOOM);
+        }
+    }, 50);
 });

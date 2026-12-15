@@ -373,6 +373,34 @@ const TropheeData = (() => {
             .filter(group => group.outings.length > 0);
     }
 
+    // Collectes déclarées de tous les clubs, regroupées par zone
+    function getDeclaredOutingsByZone() {
+        const data = load();
+
+        const declaredOutings = data.outings
+            .filter(outing =>
+                outing.status === "declared" &&
+                outing.declaration &&
+                ZONE_POSITIONS[outing.zone]
+            )
+            .map(outing => {
+                const club = data.clubs.find(item => item.id === outing.clubId);
+
+                return {
+                    ...outing,
+                    clubName: club ? club.name : "Club inconnu"
+                };
+            });
+
+        return ZONES
+            .map(zone => ({
+                zone,
+                position: ZONE_POSITIONS[zone],
+                outings: declaredOutings.filter(outing => outing.zone === zone)
+            }))
+            .filter(group => group.outings.length > 0);
+    }
+
     function addOuting({ date, zone, members }) {
         const club = requireCurrentClub();
         const memberCount = Number(members);
@@ -551,7 +579,7 @@ const TropheeData = (() => {
     return {
         reset, onChange, getToday,
         login, logout, register, getCurrentClub, updateProfile,
-        getOutings, getOutingsByZone, addOuting, declareWaste,
+        getOutings, getOutingsByZone, getDeclaredOutingsByZone ,addOuting, declareWaste,
         getRanking, getGlobalStats, getClubStats, getPrizePool, getPeriod,
         formatWeight, formatMoney, formatDate, formatRank, formatCount
     };

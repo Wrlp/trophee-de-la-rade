@@ -62,3 +62,10 @@
         height: 320px;
     }
 }
+
+.leaflet-popup-content p {
+    margin: 4px 0;
+}
+.leaflet-popup-content hr {
+    margin: 8px 0;
+}
