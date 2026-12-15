@@ -48,3 +48,53 @@ outingForm.addEventListener("submit", function(event) {
 
     outingForm.reset();
 });
+
+
+// Déclaration des déchets collectés
+
+const declarationForm = document.getElementById("declaration-form");
+const declarationList = document.getElementById("declaration-list");
+const declarationMessage = document.getElementById("declaration-message");
+
+declarationForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const outing = document.getElementById("declaration-outing").value;
+    const weight = document.getElementById("waste-weight").value;
+    const type = document.getElementById("waste-type").value;
+    const photo = document.getElementById("waste-photo").files[0];
+
+    const declaration = document.createElement("article");
+    declaration.className = "outing-item";
+
+    const information = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.textContent = outing;
+
+    const details = document.createElement("p");
+    details.textContent = `${weight} kg collectés · ${type}`;
+
+    information.appendChild(title);
+    information.appendChild(details);
+
+    if (photo) {
+        const photoInfo = document.createElement("p");
+        photoInfo.textContent = "Photo jointe : " + photo.name;
+        information.appendChild(photoInfo);
+    }
+
+    const status = document.createElement("span");
+    status.className = "status declared";
+    status.textContent = "Déclarée";
+
+    declaration.appendChild(information);
+    declaration.appendChild(status);
+
+    declarationList.prepend(declaration);
+
+    declarationMessage.textContent =
+        "Votre déclaration a bien été ajoutée !";
+
+    declarationForm.reset();
+});

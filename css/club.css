@@ -245,3 +245,18 @@
         flex-direction: column;
     }
 }
+
+
+/* Déclarations de collecte */
+
+#declaration-list {
+    margin-top: 20px;
+}
+
+#declaration-list:empty {
+    display: none;
+}
+
+#declaration .outing-form {
+    margin-bottom: 20px;
+}

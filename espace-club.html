@@ -123,6 +123,55 @@
             </form>
         </section>
 
+        <!-- DÉCLARATION DES DÉCHETS -->
+        <section class="club-section" id="declaration">
+            <p class="eyebrow">APRÈS VOTRE COLLECTE</p>
+            <h2>Déclarer les déchets collectés</h2>
+
+            <form id="declaration-form" class="outing-form">
+
+                <div class="form-group">
+                    <label for="declaration-outing">Sortie concernée</label>
+                    <select id="declaration-outing" required>
+                        <option value="">Choisir une sortie</option>
+                        <option value="Sortie à Brest">Sortie à Brest</option>
+                        <option value="Sortie à Plougastel">Sortie à Plougastel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="waste-weight">Poids total collecté (kg)</label>
+                    <input type="number" id="waste-weight"
+                        min="0.1" step="0.1" placeholder="Ex : 12.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="waste-type">Type de déchets</label>
+                    <select id="waste-type" required>
+                        <option value="">Choisir un type</option>
+                        <option value="Plastique">Plastique</option>
+                        <option value="Métal">Métal</option>
+                        <option value="Verre">Verre</option>
+                        <option value="Filets et cordages">Filets et cordages</option>
+                        <option value="Déchets divers">Déchets divers</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="waste-photo">Photo de la collecte</label>
+                    <input type="file" id="waste-photo" accept="image/*">
+                </div>
+
+                <button type="submit" class="club-button">
+                    Envoyer ma déclaration
+                </button>
+
+                <p id="declaration-message" class="outing-message"></p>
+            </form>
+
+            <div id="declaration-list" class="outing-list"></div>
+        </section>
+
         <!-- LISTE DES SORTIES -->
         <section class="club-section" id="sorties">
             <p class="eyebrow">SUIVI DE L'ACTIVITÉ</p>
