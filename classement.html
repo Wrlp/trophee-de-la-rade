@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classement - Le Trophée de la Rade</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/classement.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="index.html" class="logo">Le Trophée de la Rade</a>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="classement.html" class="active">Classement</a>
+            <a href="espace-club.html">Espace club</a>
+            <a href="connexion.html" class="nav-button">Connexion</a>
+        </nav>
+    </header>
+
+    <main class="classement-container">
+
+        <!-- INTRODUCTION -->
+        <section class="classement-header">
+            <p class="section-tag">LA COMPÉTITION</p>
+            <h1>Classement des clubs</h1>
+            <p>
+                Chaque déchet collecté compte ! Découvrez les clubs
+                qui contribuent le plus à préserver notre rade.
+            </p>
+        </section>
+
+        <!-- CAGNOTTE -->
+        <section class="cagnotte-card">
+            <div>
+                <p class="cagnotte-label">CAGNOTTE DU MOIS</p>
+                <h2 id="prize-pool">2 800 €</h2>
+                <p>Une récompense financée par nos partenaires locaux.</p>
+            </div>
+
+            <div class="countdown">
+                <span>PROCHAINE DISTRIBUTION</span>
+                <strong id="countdown">Fin du mois</strong>
+            </div>
+        </section>
+
+        <!-- CLASSEMENT -->
+        <section class="ranking-section">
+            <div class="ranking-heading">
+                <div>
+                    <p class="section-tag">CE MOIS-CI</p>
+                    <h2>Les clubs en compétition</h2>
+                </div>
+                <span class="ranking-period" id="ranking-period">
+                    Classement mensuel
+                </span>
+            </div>
+
+            <div class="ranking-table-wrapper">
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Rang</th>
+                            <th>Club</th>
+                            <th>Déchets collectés</th>
+                            <th>Sorties</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ranking-list">
+                        <tr>
+                            <td><span class="rank rank-gold">1</span></td>
+                            <td class="club-name">Club Nautique de Brest</td>
+                            <td class="weight">125 kg</td>
+                            <td>3</td>
+                        </tr>
+
+                        <tr>
+                            <td><span class="rank rank-silver">2</span></td>
+                            <td class="club-name">Voile de Plougastel</td>
+                            <td class="weight">90 kg</td>
+                            <td>2</td>
+                        </tr>
+
+                        <tr>
+                            <td><span class="rank rank-bronze">3</span></td>
+                            <td class="club-name">Club de Camaret</td>
+                            <td class="weight">65 kg</td>
+                            <td>4</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- RÈGLES -->
+        <section class="ranking-rules">
+            <h2>Comment remporter la cagnotte ?</h2>
+            <p>
+                Chaque mois, les clubs sont classés selon le poids total
+                de déchets qu'ils ont collectés et déclarés.
+                Le club en tête du classement remporte la cagnotte mensuelle.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Le Trophée de la Rade — Ensemble pour une rade plus propre.</p>
+    </footer>
+
+    <!-- Le JavaScript sera relié avec celui de la personne 2 -->
+    <script src="js/data.js"></script>
+    <script src="js/classement.js"></script>
+
+</body>
+</html>
