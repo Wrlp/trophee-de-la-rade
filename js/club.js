@@ -1,147 +1,209 @@
+// Espace club : sorties, déclarations et statistiques (nécessite data.js)
 
-// Gestion des sorties du club
-
-const outingForm = document.getElementById("outing-form");
-const outingList = document.getElementById("outing-list");
-const outingMessage = document.getElementById("outing-message");
-
-outingForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const date = document.getElementById("outing-date").value;
-    const zone = document.getElementById("outing-zone").value;
-    const members = document.getElementById("outing-members").value;
-    const charter = document.getElementById("safety-charter").checked;
-
-    if (!charter) {
-        outingMessage.textContent = "Veuillez accepter la charte de sécurité.";
+(() => {
+    // Page réservée aux clubs connectés
+    if (!TropheeData.getCurrentClub()) {
+        window.location.replace("connexion.html");
         return;
     }
 
-    const formattedDate = new Date(date + "T12:00:00")
-        .toLocaleDateString("fr-FR");
+    const outingForm = document.getElementById("outing-form");
+    const outingList = document.getElementById("outing-list");
+    const outingMessage = document.getElementById("outing-message");
+    const outingDate = document.getElementById("outing-date");
 
-    const outing = document.createElement("article");
-    outing.className = "outing-item";
+    const declarationForm = document.getElementById("declaration-form");
+    const declarationList = document.getElementById("declaration-list");
+    const declarationMessage = document.getElementById("declaration-message");
+    const declarationSelect = document.getElementById("declaration-outing");
 
-    const information = document.createElement("div");
+    // ---------------------------------------------------------------
+    // Affichage
+    // ---------------------------------------------------------------
 
-    const title = document.createElement("h3");
-    title.textContent = "Sortie à " + zone;
+    function createItem(titleText, lines, outing) {
+        const item = document.createElement("article");
+        item.className = "outing-item";
 
-    const details = document.createElement("p");
-    details.textContent = formattedDate + " · " + members + " participants";
+        const information = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent = titleText;
+        information.appendChild(title);
 
-    const status = document.createElement("span");
-    status.className = "status planned";
-    status.textContent = "Planifiée";
+        lines.forEach(line => {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = line;
+            information.appendChild(paragraph);
+        });
 
-    information.appendChild(title);
-    information.appendChild(details);
+        const status = document.createElement("span");
+        status.className = `status ${outing.status}`;
+        status.textContent = outing.status === "declared" ? "Déclarée" : "Planifiée";
 
-    outing.appendChild(information);
-    outing.appendChild(status);
-
-    outingList.prepend(outing);
-
-    outingMessage.textContent = "Votre sortie a bien été ajoutée !";
-
-    outingForm.reset();
-});
-
-
-// Déclaration des déchets collectés
-
-const declarationForm = document.getElementById("declaration-form");
-const declarationList = document.getElementById("declaration-list");
-const declarationMessage = document.getElementById("declaration-message");
-
-declarationForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const outing = document.getElementById("declaration-outing").value;
-    const weight = document.getElementById("waste-weight").value;
-    const type = document.getElementById("waste-type").value;
-    const photo = document.getElementById("waste-photo").files[0];
-
-    const declaration = document.createElement("article");
-    declaration.className = "outing-item";
-
-    const information = document.createElement("div");
-
-    const title = document.createElement("h3");
-    title.textContent = outing;
-
-    const details = document.createElement("p");
-    details.textContent = `${weight} kg collectés · ${type}`;
-
-    information.appendChild(title);
-    information.appendChild(details);
-
-    if (photo) {
-        const photoInfo = document.createElement("p");
-        photoInfo.textContent = "Photo jointe : " + photo.name;
-        information.appendChild(photoInfo);
+        item.append(information, status);
+        return item;
     }
 
-    const status = document.createElement("span");
-    status.className = "status declared";
-    status.textContent = "Déclarée";
-
-    declaration.appendChild(information);
-    declaration.appendChild(status);
-
-    declarationList.prepend(declaration);
-
-    declarationMessage.textContent =
-        "Votre déclaration a bien été ajoutée !";
-
-    declarationForm.reset();
-});
-
-
-/* GESTION DU PROFIL DU CLUB */
-
-const profileForm = document.getElementById('profile-form');
-
-if (profileForm) {
-    const profileFields = {
-        name: document.getElementById('club-name'),
-        manager: document.getElementById('manager-name'),
-        email: document.getElementById('club-email'),
-        phone: document.getElementById('club-phone'),
-        members: document.getElementById('club-members')
-    };
-
-    const profileMessage = document.getElementById('profile-message');
-
-    // Charger le profil sauvegardé
-    const savedProfile = JSON.parse(
-        localStorage.getItem('clubProfile') || 'null'
-    );
-
-    if (savedProfile) {
-        profileFields.name.value = savedProfile.name || '';
-        profileFields.manager.value = savedProfile.manager || '';
-        profileFields.email.value = savedProfile.email || '';
-        profileFields.phone.value = savedProfile.phone || '';
-        profileFields.members.value = savedProfile.members || 1;
+    function showItems(container, items, emptyText) {
+        if (items.length === 0) {
+            const empty = document.createElement("p");
+            empty.textContent = emptyText;
+            items = [empty];
+        }
+        container.replaceChildren(...items);
     }
 
-    // Enregistrer les modifications
-    profileForm.addEventListener('submit', function(event) {
+    // Retrouve une carte de statistique grâce à son libellé
+    function setStat(label, value) {
+        document.querySelectorAll(".stat-card").forEach(card => {
+            if (card.textContent.includes(label)) {
+                card.querySelector("strong").textContent = value;
+            }
+        });
+    }
+
+    function renderStats(club) {
+        const stats = TropheeData.getClubStats(club.id);
+
+        document.querySelector(".club-welcome h1").textContent =
+            `Bienvenue, ${club.name} !`;
+        setStat("Déchets collectés", TropheeData.formatWeight(stats.weight));
+        setStat("Classement", TropheeData.formatRank(stats.rank));
+        setStat("Sorties réalisées", stats.outings);
+    }
+
+    function renderOutings(outings) {
+        showItems(outingList, outings.map(outing => createItem(
+            `Sortie à ${outing.zone}`,
+            [`${TropheeData.formatDate(outing.date)} · ` +
+                TropheeData.formatCount(outing.members, "participant")],
+            outing
+        )), "Aucune sortie pour le moment.");
+    }
+
+    function renderDeclarations(outings) {
+        const declared = outings.filter(outing => outing.status === "declared");
+
+        showItems(declarationList, declared.map(outing => {
+            const { weight, type, photoName } = outing.declaration;
+            const lines = [
+                `${TropheeData.formatDate(outing.date)} · ` +
+                    `${TropheeData.formatWeight(weight)} · ${type}`
+            ];
+            if (photoName) {
+                lines.push(`Photo jointe : ${photoName}`);
+            }
+            return createItem(`Sortie à ${outing.zone}`, lines, outing);
+        }), "Aucune déclaration pour le moment.");
+    }
+
+    // Seules les sorties non déclarées sont proposées. Celles à venir sont
+    // visibles mais ne peuvent pas encore être choisies.
+    function renderOutingOptions(outings) {
+        const selected = declarationSelect.value;
+        const options = outings
+            .filter(outing => outing.status === "planned")
+            .map(outing => {
+                const isUpcoming = outing.date > TropheeData.getToday();
+                const option = new Option(
+                    `${outing.zone} - ${TropheeData.formatDate(outing.date)}` +
+                        (isUpcoming ? " (à venir)" : ""),
+                    outing.id
+                );
+                option.disabled = isUpcoming;
+                return option;
+            });
+
+        declarationSelect.replaceChildren(
+            new Option(
+                options.length ? "Choisir une sortie" : "Aucune sortie à déclarer",
+                ""
+            ),
+            ...options
+        );
+
+        // Garde le choix en cours s'il est toujours disponible
+        if (options.some(option => option.value === selected)) {
+            declarationSelect.value = selected;
+        }
+    }
+
+    function render() {
+        const club = TropheeData.getCurrentClub();
+        if (!club) {
+            // Déconnexion depuis un autre onglet
+            window.location.replace("connexion.html");
+            return;
+        }
+
+        const outings = TropheeData.getOutings(club.id);
+        outingDate.min = TropheeData.getToday();
+
+        renderStats(club);
+        renderOutings(outings);
+        renderDeclarations(outings);
+        renderOutingOptions(outings);
+    }
+
+    // ---------------------------------------------------------------
+    // Planifier une sortie
+    // ---------------------------------------------------------------
+
+    outingForm.addEventListener("submit", event => {
         event.preventDefault();
 
-        const profile = {
-            name: profileFields.name.value.trim(),
-            manager: profileFields.manager.value.trim(),
-            email: profileFields.email.value.trim(),
-            phone: profileFields.phone.value.trim(),
-            members: Number(profileFields.members.value)
-        };
+        if (!document.getElementById("safety-charter").checked) {
+            outingMessage.textContent = "Veuillez accepter la charte de sécurité.";
+            return;
+        }
 
-        localStorage.setItem('clubProfile', JSON.stringify(profile));
-
-        profileMessage.textContent = 'Modifications enregistrées !';
+        try {
+            TropheeData.addOuting({
+                date: outingDate.value,
+                zone: document.getElementById("outing-zone").value,
+                members: document.getElementById("outing-members").value
+            });
+            outingForm.reset();
+            outingMessage.textContent = "Votre sortie a bien été ajoutée !";
+        } catch (error) {
+            outingMessage.textContent = error.message;
+        }
     });
-}
+
+    // ---------------------------------------------------------------
+    // Déclarer les déchets collectés
+    // ---------------------------------------------------------------
+
+    declarationForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        // Seul le nom de la photo est enregistré : l'image elle-même
+        // remplirait trop vite le localStorage.
+        const photo = document.getElementById("waste-photo").files[0];
+
+        try {
+            TropheeData.declareWaste({
+                outingId: declarationSelect.value,
+                weight: document.getElementById("waste-weight").value,
+                type: document.getElementById("waste-type").value,
+                photoName: photo ? photo.name : ""
+            });
+            declarationForm.reset();
+            declarationMessage.textContent =
+                "Votre déclaration a bien été ajoutée !";
+        } catch (error) {
+            declarationMessage.textContent = error.message;
+        }
+    });
+
+    // ---------------------------------------------------------------
+    // Déconnexion
+    // ---------------------------------------------------------------
+
+    document.querySelectorAll('a[href="connexion.html"]').forEach(link => {
+        link.addEventListener("click", () => TropheeData.logout());
+    });
+
+    TropheeData.onChange(render);
+    render();
+})();
