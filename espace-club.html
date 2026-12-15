@@ -11,6 +11,9 @@
     <link rel="stylesheet" href="css/club.css">
 
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/carte.css">
+
 </head>
 
 <body class="club-page">
@@ -55,6 +58,25 @@
                 <strong>8</strong>
             </article>
 
+        </section>
+        
+        <!-- CARTE -->
+        <section class="map-section">
+            <div class="section-heading">
+                <p class="section-tag">NOS ACTIONS SUR LE TERRAIN</p>
+                <h2>Carte des collectes</h2>
+                <p>
+                    Retrouvez les différentes sorties organisées
+                    par les clubs autour de la rade de Brest.
+                </p>
+            </div>
+
+            <div class="map-legend">
+                <span class="legend-dot"></span>
+                <span>Sortie avec collecte déclarée</span>
+            </div>
+
+            <div id="map"></div>
         </section>
 
         <!-- ACTIONS RAPIDES -->
@@ -206,6 +228,8 @@
     </footer>
 
     <script src="js/club.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/carte.js"></script>
 
 </body>
 </html>
