@@ -473,7 +473,6 @@ a {
     width: 100%;
     min-height: 85px;
     padding: 12px 30px;
-    box-sizing: border-box;
     background: #0D3A69;
     overflow: hidden;
 }
@@ -489,35 +488,34 @@ a {
 
 .partners-track-container {
     flex: 1;
+    min-width: 0;
     overflow: hidden;
 }
 
 .partners-track {
     display: flex;
-    align-items: center;
     width: max-content;
-    gap: 70px;
-    animation: partners-scroll 22s linear infinite;
+    animation: partners-scroll 25s linear infinite;
 }
 
-.partners-track a {
+.partners-group {
     display: flex;
     align-items: center;
-    justify-content: center;
+    flex-shrink: 0;
+    gap: 90px; /* Espace entre les logos */
+    padding-right: 90px;
+}
+
+.partners-group img {
     width: 130px;
     height: 55px;
     flex-shrink: 0;
-}
-
-.partners-track img {
-    max-width: 120px;
-    max-height: 48px;
     object-fit: contain;
     filter: brightness(0) invert(1);
     transition: transform 0.2s ease;
 }
 
-.partners-track a:hover img {
+.partners-group img:hover {
     transform: scale(1.1);
 }
 
@@ -534,6 +532,7 @@ a {
     }
 }
 
+/* Adaptation mobile */
 @media (max-width: 600px) {
     .partners-banner {
         gap: 15px;
@@ -544,11 +543,18 @@ a {
         font-size: 10px;
     }
 
-    .partners-track {
-        gap: 35px;
+    .partners-group {
+        gap: 40px;
+        padding-right: 40px;
+    }
+
+    .partners-group img {
+        width: 100px;
+        height: 45px;
     }
 }
 
+/* Respect des préférences de réduction des animations */
 @media (prefers-reduced-motion: reduce) {
     .partners-track {
         animation: none;
