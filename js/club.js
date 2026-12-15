@@ -98,3 +98,50 @@ declarationForm.addEventListener("submit", function(event) {
 
     declarationForm.reset();
 });
+
+
+/* GESTION DU PROFIL DU CLUB */
+
+const profileForm = document.getElementById('profile-form');
+
+if (profileForm) {
+    const profileFields = {
+        name: document.getElementById('club-name'),
+        manager: document.getElementById('manager-name'),
+        email: document.getElementById('club-email'),
+        phone: document.getElementById('club-phone'),
+        members: document.getElementById('club-members')
+    };
+
+    const profileMessage = document.getElementById('profile-message');
+
+    // Charger le profil sauvegardé
+    const savedProfile = JSON.parse(
+        localStorage.getItem('clubProfile') || 'null'
+    );
+
+    if (savedProfile) {
+        profileFields.name.value = savedProfile.name || '';
+        profileFields.manager.value = savedProfile.manager || '';
+        profileFields.email.value = savedProfile.email || '';
+        profileFields.phone.value = savedProfile.phone || '';
+        profileFields.members.value = savedProfile.members || 1;
+    }
+
+    // Enregistrer les modifications
+    profileForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const profile = {
+            name: profileFields.name.value.trim(),
+            manager: profileFields.manager.value.trim(),
+            email: profileFields.email.value.trim(),
+            phone: profileFields.phone.value.trim(),
+            members: Number(profileFields.members.value)
+        };
+
+        localStorage.setItem('clubProfile', JSON.stringify(profile));
+
+        profileMessage.textContent = 'Modifications enregistrées !';
+    });
+}

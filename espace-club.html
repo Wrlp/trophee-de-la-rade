@@ -79,6 +79,57 @@
             <div id="map"></div>
         </section>
 
+        <!-- PROFIL DU CLUB -->
+        <section class="profile-section" id="profil">
+
+            <div class="section-heading">
+                <p class="section-tag">MON COMPTE</p>
+                <h2>Profil de mon club</h2>
+                <p>Consultez et modifiez les informations de votre club.</p>
+            </div>
+
+            <form id="profile-form" class="profile-form">
+
+                <div class="profile-grid">
+
+                    <div class="form-group">
+                        <label for="club-name">Nom du club</label>
+                        <input type="text" id="club-name" value="Club Nautique de Brest" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manager-name">Nom du responsable</label>
+                        <input type="text" id="manager-name" value="Jean Dupont" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="club-email">Adresse e-mail</label>
+                        <input type="email" id="club-email" value="contact@club-brest.fr" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="club-phone">Téléphone</label>
+                        <input type="tel" id="club-phone" value="02 98 00 00 00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="club-members">Nombre de membres</label>
+                        <input type="number" id="club-members" value="85" min="1" required>
+                    </div>
+
+                </div>
+
+                <div class="profile-actions">
+                    <button type="submit" class="profile-save-button">
+                        Enregistrer les modifications
+                    </button>
+                    <p id="profile-message" aria-live="polite"></p>
+                </div>
+
+            </form>
+
+        </section>
+
         <!-- ACTIONS RAPIDES -->
         <section class="club-section">
             <div class="section-heading">
