@@ -140,6 +140,7 @@
         outingDate.min = TropheeData.getToday();
 
         renderStats(club);
+        renderProfile(club);
         renderOutings(outings);
         renderDeclarations(outings);
         renderOutingOptions(outings);
@@ -196,13 +197,59 @@
         }
     });
 
+
+    // ---------------------------------------------------------------
+    // Gestion du profil du club
+    // ---------------------------------------------------------------
+
+    const profileForm = document.getElementById("profile-form");
+    const profileMessage = document.getElementById("profile-message");
+
+    function renderProfile(club) {
+        if (!profileForm) return;
+
+        document.getElementById("club-name").value = club.name || "";
+        document.getElementById("manager-name").value = club.contact || "";
+        document.getElementById("club-email").value = club.email || "";
+        document.getElementById("club-phone").value = club.phone || "";
+        document.getElementById("club-members").value = club.members || 1;
+    }
+
+    if (profileForm) {
+        profileForm.addEventListener("submit", event => {
+            event.preventDefault();
+
+            try {
+                TropheeData.updateProfile({
+                    name: document.getElementById("club-name").value,
+                    contact: document.getElementById("manager-name").value,
+                    email: document.getElementById("club-email").value,
+                    phone: document.getElementById("club-phone").value,
+                    members: document.getElementById("club-members").value
+                });
+
+                profileMessage.textContent = "Profil mis à jour avec succès !";
+            } catch (error) {
+                profileMessage.textContent = error.message;
+            }
+        });
+    }
+
+
     // ---------------------------------------------------------------
     // Déconnexion
     // ---------------------------------------------------------------
 
-    document.querySelectorAll('a[href="connexion.html"]').forEach(link => {
-        link.addEventListener("click", () => TropheeData.logout());
-    });
+    // document.querySelectorAll('a[href="connexion.html"]').forEach(link => {
+    //     link.addEventListener("click", () => TropheeData.logout());
+    // });
+
+    const logoutButton = document.getElementById("logout-button");
+    if (logoutButton) {
+        logoutButton.addEventListener("click", () => {
+            TropheeData.logout();
+        });
+    }
 
     TropheeData.onChange(render);
     render();
