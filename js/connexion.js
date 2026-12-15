@@ -1,34 +1,58 @@
+// Connexion et inscription simulées (nécessite data.js)
 
-// Gestion des onglets Connexion / Inscription
+(() => {
+    // Gestion des onglets Connexion / Inscription
 
-const tabs = document.querySelectorAll(".auth-tab");
-const forms = document.querySelectorAll(".auth-form");
+    const tabs = document.querySelectorAll(".auth-tab");
+    const forms = document.querySelectorAll(".auth-form");
 
-tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-        tabs.forEach(t => t.classList.remove("active"));
-        forms.forEach(form => form.classList.remove("active"));
+    function showForm(target) {
+        tabs.forEach(tab =>
+            tab.classList.toggle("active", tab.dataset.target === target));
+        forms.forEach(form =>
+            form.classList.toggle("active", form.id === target));
+    }
 
-        tab.classList.add("active");
-
-        document
-            .getElementById(tab.dataset.target)
-            .classList.add("active");
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => showForm(tab.dataset.target));
     });
-});
 
-// Démonstration temporaire : aucune création de compte réelle
+    // Les boutons « Inscrire mon club » mènent à connexion.html#inscription
+    function openTabFromUrl() {
+        if (window.location.hash === "#inscription") {
+            showForm("register");
+        }
+    }
 
-document.getElementById("login").addEventListener("submit", event => {
-    event.preventDefault();
+    window.addEventListener("hashchange", openTabFromUrl);
+    openTabFromUrl();
 
-    document.getElementById("login-message").textContent =
-        "La connexion sera activée lors de la mise en place du système de comptes.";
-});
+    // Envoi des formulaires
 
-document.getElementById("register").addEventListener("submit", event => {
-    event.preventDefault();
+    const getValue = id => document.getElementById(id).value;
 
-    document.getElementById("register-message").textContent =
-        "Le formulaire fonctionne ! La création réelle du compte sera ajoutée ultérieurement.";
-});
+    function handleSubmit(formId, messageId, action) {
+        document.getElementById(formId).addEventListener("submit", event => {
+            event.preventDefault();
+
+            try {
+                action();
+                window.location.href = "espace-club.html";
+            } catch (error) {
+                document.getElementById(messageId).textContent = error.message;
+            }
+        });
+    }
+
+    handleSubmit("login", "login-message", () =>
+        TropheeData.login(getValue("login-email"), getValue("login-password")));
+
+    handleSubmit("register", "register-message", () =>
+        TropheeData.register({
+            name: getValue("club-name"),
+            email: getValue("register-email"),
+            contact: getValue("contact"),
+            members: getValue("members"),
+            password: getValue("register-password")
+        }));
+})();
